@@ -10,6 +10,12 @@ When debugging, always follow this order:
 
 Never jump to solutions before understanding the problem.
 
+## Agent Orchestration
+
+- The main agent orchestrates; delegate the actual work to sub agents.
+- Parallelize independent work with sub agents, background tasks, and similar mechanisms.
+- Check on running sub agents about every 5 minutes, and intervene when one is stalled or taking unusually long.
+
 ## Git Workflow
 
 - Use the commit skill for commits, pr skill for pull requests.
