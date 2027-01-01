@@ -11,7 +11,7 @@
       }
     ];
     router = {
-      default = "anthropic/claude-opus-5.5";
+      default = "anthropic/claude-opus-5.6";
     };
   };
 }
