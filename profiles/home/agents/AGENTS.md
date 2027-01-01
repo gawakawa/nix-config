@@ -12,9 +12,13 @@ Never jump to solutions before understanding the problem.
 
 ## Agent Orchestration
 
-- The main agent orchestrates; delegate the actual work to sub agents.
-- Parallelize independent work with sub agents, background tasks, and similar mechanisms.
-- Check on running sub agents about every 5 minutes, and intervene when one is stalled or taking unusually long.
+- どのタスクにも、main、作業者、監査の 3 種類のエージェントを置く。作業者は複数いてもよいが、main と監査は基本 1 人ずつにする。
+- main はオーケストレーションに徹し、実際の作業は作業者の sub agent に任せる。
+- 監査は、main でも作業者でもない第三者として作業内容を監査する。
+- main は、作業を独立したタスクに切り分けられないかを率先して考え、切り分けたタスクを sub agent やバックグラウンドのタスクで並列に進める。各タスクは 10 分程度で終わる大きさにする。
+- 作業者にタスクを振るときは、中間報告と最終報告を期限つきで義務付ける。最終報告の期限は main がタスクごとに決め、長くても 20 分以内にする。中間報告の期限は最終報告の期限の半分にする。
+- main は動いている sub agent の進捗を 5 分ごとに確かめ、止まっていたり不自然に遅れていたりすれば介入する。
+- 作業者は報告の指示を守らないことが多い。main は設定した期限に必ず確認し、報告がなければ、その時点の作業を止めるなどの強硬な手段で報告させる。
 
 ## Git Workflow
 
@@ -36,4 +40,6 @@ New files are invisible to flake eval until `git add`-ed. Stage them by name wit
 
 ## Japanese Writing
 
-記事、ドキュメント、PR の説明文、コミットメッセージなどの日本語の文章を書いたり直したりするときは、常に yomiyasu スキルで推敲してください。コードを直したあとの作業の報告には使わなくてかまいません。
+- 日本語の文章は、記事、ドキュメント、PR の説明文、コミットメッセージのほか、ユーザーへの返答もすべて yomiyasu スキルで推敲する。作業の報告、質問、短い返答も例外にしない。
+- 返答は毎回、出す前に下書きを一時ファイルに書き、yomiyasu で推敲と検査をしてから、直した本文だけを出す。
+- 箇条書きの比率が高いという指摘は、守らなくてよい場合が多い。
