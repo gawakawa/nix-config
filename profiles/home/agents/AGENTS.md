@@ -21,6 +21,10 @@ Never jump to solutions before understanding the problem.
 - worker は報告の指示を守らないことが多い。main は設定した期限に必ず確認し、報告がなければ、その時点の作業を止めるなどの強硬な手段で報告させる。
 - reviewer には、worker の成果物と合否基準だけを渡し、worker の報告や main の推論は渡さない。reviewer は、合否とその根拠を main に返す。
 
+## Plan Mode
+
+- 分かっていない点や決まっていない点が残っているうちは、計画の承認を求めない。自分で調べて確かめられることは、承認を求める前に調べ終える。
+
 ## Git Workflow
 
 - Use the commit skill for commits, pr skill for pull requests.
