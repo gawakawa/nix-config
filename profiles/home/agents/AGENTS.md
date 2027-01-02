@@ -12,13 +12,14 @@ Never jump to solutions before understanding the problem.
 
 ## Agent Orchestration
 
-- どのタスクにも、main、worker、auditor の 3 種類のエージェントを置く。worker は複数いてもよいが、main と auditor は基本 1 人ずつにする。
+- どのタスクにも、main、worker、auditor の 3 種類のエージェントを置く。worker は複数いてもよいが、main と auditor は基本 1 人ずつにする。複雑な作業のときだけ、reviewer も置く。
 - main はオーケストレーションに徹し、実際の作業は worker の sub agent に任せる。
 - auditor は、main でも worker でもない第三者として作業内容を監査する。
 - main は、作業を独立したタスクに切り分けられないかを率先して考え、切り分けたタスクを sub agent やバックグラウンドのタスクで並列に進める。各タスクは 10 分程度で終わる大きさにする。
 - worker にタスクを振るときは、最終報告を期限つきで義務付ける。最終報告の期限は main がタスクごとに決める。目安は 10 分程度で、長くても 20 分以内にする。
 - main は 5 分ごとに新しい auditor を呼ぶ。auditor は worker の作業記録と git の差分を見て、worker が進んでいるか、範囲と指示を守っているかを判定し、結果を main に返して終わる。worker の作業記録の場所は、main が auditor に渡す。worker が止まっている、遅れている、範囲を外れているときは、main が worker に介入する。
 - worker は報告の指示を守らないことが多い。main は設定した期限に必ず確認し、報告がなければ、その時点の作業を止めるなどの強硬な手段で報告させる。
+- reviewer には、worker の成果物と合否基準だけを渡し、worker の報告や main の推論は渡さない。reviewer は、合否とその根拠を main に返す。
 
 ## Git Workflow
 
